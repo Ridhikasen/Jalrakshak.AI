@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JalRakshak AI - Smart Irrigation Management System</title>
+  <meta name="description" content="Intelligent agricultural irrigation management system empowering farmers with AI-driven watering schedules, soil climate telemetry, and water conservation analytics.">
+  <meta property="og:title" content="JalRakshak AI - Smart Irrigation Management System">
+  <meta property="og:description" content="Intelligent agricultural irrigation management system empowering farmers with AI-driven watering schedules, soil climate telemetry, and water conservation analytics.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>JalRakshak AI</h1>
+          <p>Smart Irrigation System</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main Navigation">
+        <button class="nav-item active" data-view="dashboard" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9"></rect>
+            <rect x="14" y="3" width="7" height="5"></rect>
+            <rect x="14" y="12" width="7" height="9"></rect>
+            <rect x="3" y="16" width="7" height="5"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-view="farm-input" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+          </svg>
+          <span>Smart Farm Input</span>
+        </button>
+
+        <button class="nav-item" data-view="advisor" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+          </svg>
+          <span>AI Advisor</span>
+          <span class="nav-badge" id="sidebar-advisor-badge">YES</span>
+        </button>
+
+        <button class="nav-item" data-view="pump" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span>Irrigation Control</span>
+        </button>
+
+        <button class="nav-item" data-view="weather" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+          </svg>
+          <span>Weather Intelligence</span>
+        </button>
+
+        <button class="nav-item" data-view="water" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+          </svg>
+          <span>Water Management</span>
+        </button>
+
+        <button class="nav-item" data-view="analytics" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span>Analytics</span>
+        </button>
+
+        <button class="nav-item" data-view="alerts" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span>Alerts</span>
+          <span class="nav-badge" id="sidebar-alerts-badge">3</span>
+        </button>
+
+        <button class="nav-item" data-view="history" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Irrigation History</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-card">
+          <div class="status-label">
+            <div class="pulse-dot"></div>
+            <span>Pump Sim</span>
+          </div>
+          <span class="pump-status-pill" id="sidebar-pump-pill">OFFLINE</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu" type="button">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <div class="header-title-block">
+            <h2 id="page-title">Dashboard Overview</h2>
+            <p class="header-subtitle" id="page-subtitle">Real-time telemetry and AI recommendations</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <label for="farm-preset-select" class="form-label-hint" style="display:none;">Preset</label>
+          <select id="farm-preset-select" class="farm-preset-select" title="Switch Demo Farm Preset">
+            <option value="punjab">Punjab Wheat Farm (4.5 ac)</option>
+            <option value="maharashtra">Maharashtra Sugarcane (6.0 ac)</option>
+            <option value="bengaluru">Bengaluru Tomato Polyhouse (1.5 ac)</option>
+            <option value="mp_maize">Madhya Pradesh Maize (3.0 ac)</option>
+          </select>
+
+          <button class="btn btn-secondary btn-sm" id="btn-reset-demo" type="button" title="Reset all data to default baseline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span>Reset Demo</span>
+          </button>
+
+          <button class="btn btn-primary btn-sm" id="btn-quick-analyze" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+            </svg>
+            <span>Analyze Farm</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Content Body -->
+      <main class="content-body">
+        <!-- ==========================================================================
+             MODULE 1: DASHBOARD
+             ========================================================================== -->
+        <section id="view-dashboard" class="view-section active">
+          <!-- Farm Overview Hero Banner -->
+          <div class="farm-overview-banner">
+            <div class="banner-left">
+              <div class="banner-avatar">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 20h10"></path>
+                  <path d="M10 20c0-4 2-7 5-7 0 0-3-1-3-4 0-2 2-3 2-3s-4 0-5 3c-1 3 1 8 1 8z"></path>
+                </svg>
+              </div>
+              <div class="banner-info">
+                <h3 id="dash-banner-farm-name">Green Valley Farm - North Block</h3>
+                <div class="banner-metadata">
+                  <span id="dash-banner-crop">Crop: Wheat (Vegetative Stage)</span>
+                  <span>·</span>
+                  <span id="dash-banner-soil">Soil: Loamy</span>
+                  <span>·</span>
+                  <span id="dash-banner-area">4.5 Acres</span>
+                  <span>·</span>
+                  <span id="dash-banner-source">Drip Borewell</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="banner-right">
+              <div class="health-badge-card">
+                <span>Farm Health Index</span>
+                <strong id="dash-banner-health-status">Optimal (88/100)</strong>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI Metric Cards Grid (8 metrics) -->
+          <div class="kpi-grid">
+            <!-- 1. Total Cultivated Land -->
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Cultivated Land</span>
+                <div class="kpi-icon-wrap kpi-icon-green">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                    <path d="M3 9h18M9 21V9"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-value-row">
+                <span class="kpi-value tabular-nums" id="kpi-area">4.5</span>
+                <span class="kpi-unit">Acres</span>
+              </div>
+              <div class="kpi-footer">
+                <span id="kpi-area-ha">1.82 Hectares</span>
+                <span>100% active</span>
+              </div>
+            </div>
+
+            <!-- 2. Soil Moisture % -->
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Soil Moisture</span>
+                <div class="kpi-icon-wrap kpi-icon-blue">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-value-row">
+                <span class="kpi-value tabular-nums" id="kpi-moisture">38</span>
+                <span class="kpi-unit">%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill warning" id="kpi-moisture-bar" style="width: 38%;"></div>
+              </div>
+              <div class="kpi-footer" style="margin-top: 6px;">
+                <span id="kpi-moisture-status">Below Target (Opt: 45-65%)</span>
+              </div>
+            </div>
+
+            <!-- 3. Temperature -->
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Temperature</span>
+                <div class="kpi-icon-wrap kpi-icon-amber">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-value-row">
+                <span class="kpi-value tabular-nums" id="kpi-temp">29.5</span>
+                <span class="kpi-unit">°C</span>
+              </div>
+              <div class="kpi-footer">
+                <span id="kpi-temp-feel">Moderate Evaporation</span>
+                <span>Solar: High</span>
+              </div>
+            </div>
+
+            <!-- 4. Humidity -->
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Humidity</span>
+                <div class="kpi-icon-wrap kpi-icon-blue">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2v2M12 20v2m-7.07-3.07 1.41-1.41M17.66 6.34l1.41-1.41M2 12h2m16 0h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-value-row">
+                <span class="kpi-value tabular-nums" id="kpi-humidity">46</span>
+                <span class="kpi-unit">%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="kpi-humidity-bar" style="width: 46%;"></div>
+              </div>
+              <div class="kpi-footer" style="margin-top: 6px;">
+                <span>Vapor Deficit: Normal</span>
+              </div>
+            </div>
+
+            <!-- 5. Estimated Water Consumption -->
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Est. Water Demand</span>
+                <div class="kpi-icon-wrap kpi-icon-blue">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-value-row">
+                <span class="kpi-value tabular-nums" id="kpi-consumption">24,500</span>
+                <span class="kpi-unit">Litres</span>
+              </div>
+              <div class="kpi-footer">
+                <span id="kpi-duration-est">~82 mins recommended</span>
+              </div>
+            </div>
+
+            <!-- 6. Water Saved -->
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Water Saved</span>
+                <div class="kpi-icon-wrap kpi-icon-green">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-value-row">
+                <span class="kpi-value tabular-nums" id="kpi-saved">16,200</span>
+                <span class="kpi-unit">Litres</span>
+              </div>
+              <div class="kpi-footer">
+                <span>+39.5% vs Flood Irrigation</span>
+              </div>
+            </div>
+
+            <!-- 7. Pump Status -->
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Irrigation Status</span>
+                <div class="kpi-icon-wrap kpi-icon-purple">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-value-row">
+                <span class="kpi-value" id="kpi-pump-state">IDLE</span>
+              </div>
+              <div class="kpi-footer">
+                <span id="kpi-flow-rate">Flow: 0 L/min</span>
+                <span id="kpi-pump-time">Elapsed: 00:00</span>
+              </div>
+            </div>
+
+            <!-- 8. Today's Weather -->
+            <div class="kpi-card">
+              <div class="kpi-header">
+                <span class="kpi-label">Today's Weather</span>
+                <div class="kpi-icon-wrap kpi-icon-blue">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="kpi-value-row">
+                <span class="kpi-value" id="kpi-weather-text">Partly Sunny</span>
+              </div>
+              <div class="kpi-footer">
+                <span id="kpi-rain-prob">Rain: 0 mm expected</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Split Section: AI Summary & Farm Health Gauge -->
+          <div class="dashboard-split-grid">
+            <!-- AI Summary Card -->
+            <div class="advisor-summary-card">
+              <div class="card-title-bar">
+                <h4>AI Irrigation Recommendation</h4>
+                <div class="advisor-status-badge required" id="dash-advisor-badge">
+                  <span>IRRIGATION REQUIRED: YES</span>
+                </div>
+              </div>
+
+              <p style="font-size: 0.9rem; margin-bottom: 16px; color: var(--text-muted);" id="dash-advisor-reason">
+                Soil moisture is currently at 38%, which is below the critical agronomic threshold of 45% for Wheat during the Vegetative growth stage. Irrigation is advised to avoid vegetative stunting.
+              </p>
+
+              <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px;">
+                <div style="background: #ffffff; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+                  <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase;">Duration</div>
+                  <strong style="font-size: 1.2rem; color: var(--primary-dark);" id="dash-rec-duration">82 mins</strong>
+                </div>
+                <div style="background: #ffffff; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+                  <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase;">Water Volume</div>
+                  <strong style="font-size: 1.2rem; color: var(--primary-dark);" id="dash-rec-water">24,500 L</strong>
+                </div>
+                <div style="background: #ffffff; padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+                  <div style="font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase;">Best Window</div>
+                  <strong style="font-size: 0.88rem; color: var(--primary-dark);" id="dash-rec-time">05:30 - 07:30 AM</strong>
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 10px;">
+                <button class="btn btn-primary" id="btn-dash-to-pump" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                  <span>Apply to Simulated Pump</span>
+                </button>
+                <button class="btn btn-secondary" id="btn-dash-to-advisor" type="button">
+                  <span>View Full AI Rationale</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Farm Health Overview & Visual Gauge -->
+            <div class="card health-overview-card">
+              <div class="card-title-bar">
+                <h4>Farm Health Index</h4>
+                <span class="form-label-hint">Telemetry Composite</span>
+              </div>
+
+              <div class="gauge-container">
+                <div class="circular-gauge">
+                  <svg width="140" height="140" viewBox="0 0 140 140">
+                    <circle class="gauge-bg" cx="70" cy="70" r="56"></circle>
+                    <circle class="gauge-progress" id="health-gauge-circle" cx="70" cy="70" r="56" stroke-dasharray="351.8" stroke-dashoffset="42"></circle>
+                  </svg>
+                  <div class="gauge-center-text">
+                    <div class="gauge-score tabular-nums" id="health-score-val">88</div>
+                    <div class="gauge-label">Score / 100</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="health-metrics-list">
+                <div class="health-metric-row">
+                  <span class="text-muted">Moisture Adequacy:</span>
+                  <strong id="health-moisture-status" style="color: var(--alert-amber);">Mild Deficit</strong>
+                </div>
+                <div class="health-metric-row">
+                  <span class="text-muted">Thermal Stress Risk:</span>
+                  <strong id="health-thermal-status" style="color: var(--accent-green);">Low</strong>
+                </div>
+                <div class="health-metric-row">
+                  <span class="text-muted">Irrigation Efficiency:</span>
+                  <strong id="health-eff-status" style="color: var(--accent-green);">90% (Drip)</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             MODULE 2: SMART FARM INPUT
+             ========================================================================== -->
+        <section id="view-farm-input" class="view-section">
+          <div class="section-header">
+            <div class="section-heading-group">
+              <h3>Smart Farm Profile & Sensor Parameters</h3>
+              <p>Configure agronomic variables and environmental telemetry to recalibrate the AI engine</p>
+            </div>
+          </div>
+
+          <div class="form-grid-layout">
+            <!-- Main Input Form -->
+            <form id="farm-input-form" class="form-card" novalidate>
+              <div class="form-grid">
+                <!-- Farm Name -->
+                <div class="form-group full-width">
+                  <label class="form-label" for="input-farm-name">
+                    <span>Farm / Field Name</span>
+                    <span class="form-label-hint">Required</span>
+                  </label>
+                  <input type="text" id="input-farm-name" class="form-control" placeholder="e.g. Green Valley Farm - North Block" required>
+                  <div class="form-feedback" id="feedback-farm-name">Please enter a valid farm name.</div>
+                </div>
+
+                <!-- Farm Area -->
+                <div class="form-group">
+                  <label class="form-label" for="input-farm-area">
+                    <span>Farm Area (Acres)</span>
+                    <span class="form-label-hint">0.1 to 500</span>
+                  </label>
+                  <input type="number" id="input-farm-area" class="form-control" step="0.1" min="0.1" max="500" value="4.5" required>
+                  <div class="form-feedback" id="feedback-farm-area">Please enter a valid area between 0.1 and 500 acres.</div>
+                </div>
+
+                <!-- Crop Type -->
+                <div class="form-group">
+                  <label class="form-label" for="input-crop-type">
+                    <span>Crop Type</span>
+                    <span class="form-label-hint">7 Crop Models</span>
+                  </label>
+                  <select id="input-crop-type" class="form-control" required>
+                    <option value="Wheat">Wheat</option>
+                    <option value="Rice">Rice (Paddy)</option>
+                    <option value="Maize">Maize</option>
+                    <option value="Sugarcane">Sugarcane</option>
+                    <option value="Tomato">Tomato</option>
+                    <option value="Cotton">Cotton</option>
+                    <option value="Vegetables">Vegetables (General)</option>
+                  </select>
+                </div>
+
+                <!-- Soil Type -->
+                <div class="form-group">
+                  <label class="form-label" for="input-soil-type">
+                    <span>Soil Type</span>
+                    <span class="form-label-hint">Hydraulic retention</span>
+                  </label>
+                  <select id="input-soil-type" class="form-control" required>
+                    <option value="Loamy">Loamy (Balanced retention)</option>
+                    <option value="Sandy">Sandy (High drainage, low retention)</option>
+                    <option value="Clay">Clay (High retention, slow drainage)</option>
+                    <option value="Silt">Silt (Medium retention)</option>
+                  </select>
+                </div>
+
+                <!-- Growth Stage -->
+                <div class="form-group">
+                  <label class="form-label" for="input-growth-stage">
+                    <span>Crop Growth Stage</span>
+                    <span class="form-label-hint">Affects crop coefficient (Kc)</span>
+                  </label>
+                  <select id="input-growth-stage" class="form-control" required>
+                    <option value="Seedling">Germination / Seedling</option>
+                    <option value="Vegetative" selected>Vegetative</option>
+                    <option value="Flowering">Flowering / Reproductive</option>
+                    <option value="Maturity">Maturity / Harvest</option>
+                  </select>
+                </div>
+
+                <!-- Soil Moisture % Slider -->
+                <div class="form-group">
+                  <label class="form-label" for="input-soil-moisture">
+                    <span>Soil Moisture (%)</span>
+                    <span class="form-label-hint">0 - 100%</span>
+                  </label>
+                  <div class="slider-container">
+                    <input type="range" id="input-soil-moisture" min="5" max="95" value="38">
+                    <div class="slider-value-box" id="val-soil-moisture">38%</div>
+                  </div>
+                </div>
+
+                <!-- Temperature Slider -->
+                <div class="form-group">
+                  <label class="form-label" for="input-temperature">
+                    <span>Temperature (°C)</span>
+                    <span class="form-label-hint">Ambient field temp</span>
+                  </label>
+                  <div class="slider-container">
+                    <input type="range" id="input-temperature" min="10" max="50" step="0.5" value="29.5">
+                    <div class="slider-value-box" id="val-temperature">29.5°C</div>
+                  </div>
+                </div>
+
+                <!-- Humidity Slider -->
+                <div class="form-group">
+                  <label class="form-label" for="input-humidity">
+                    <span>Relative Humidity (%)</span>
+                    <span class="form-label-hint">Vapor pressure</span>
+                  </label>
+                  <div class="slider-container">
+                    <input type="range" id="input-humidity" min="10" max="95" value="46">
+                    <div class="slider-value-box" id="val-humidity">46%</div>
+                  </div>
+                </div>
+
+                <!-- Expected Rainfall -->
+                <div class="form-group">
+                  <label class="form-label" for="input-rainfall">
+                    <span>Expected Rainfall (Next 24h)</span>
+                    <span class="form-label-hint">in mm</span>
+                  </label>
+                  <input type="number" id="input-rainfall" class="form-control" min="0" max="250" value="0" required>
+                </div>
+
+                <!-- Water Source -->
+                <div class="form-group">
+                  <label class="form-label" for="input-water-source">
+                    <span>Available Water Source</span>
+                    <span class="form-label-hint">Defines delivery efficiency</span>
+                  </label>
+                  <select id="input-water-source" class="form-control" required>
+                    <option value="Drip Borewell">Drip Borewell (90% Efficiency)</option>
+                    <option value="Tube Well">Tube Well (70% Efficiency)</option>
+                    <option value="Canal">Canal / Surface (55% Efficiency)</option>
+                    <option value="Rainwater Harvesting">Rainwater Harvesting Pond (85% Efficiency)</option>
+                  </select>
+                </div>
+
+                <!-- Form Actions -->
+                <div class="form-actions-bar">
+                  <button type="button" class="btn btn-secondary" id="btn-reset-form">Reset Form</button>
+                  <button type="submit" class="btn btn-primary" id="btn-submit-farm">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                    </svg>
+                    <span>Analyze Farm & Update Advisory</span>
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Agronomic Reference Details Sidebar -->
+            <div class="crop-info-card">
+              <h4>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>Live Crop & Soil Specs</span>
+              </h4>
+
+              <div class="reference-list">
+                <div class="reference-item">
+                  <div class="reference-title" id="spec-crop-name">Wheat (Triticum aestivum)</div>
+                  <div id="spec-crop-desc">Optimal moisture band: 45% - 65%. Critical stress threshold: 45%. Root zone depth ~600mm. Moderate drought resistance.</div>
+                </div>
+
+                <div class="reference-item">
+                  <div class="reference-title" id="spec-soil-name">Loamy Soil Profile</div>
+                  <div id="spec-soil-desc">Infiltration capacity: 15 mm/hr. Balanced water retention and aeration. Ideal for root respiration without waterlogging.</div>
+                </div>
+
+                <div class="reference-item">
+                  <div class="reference-title">Crop Coefficient (Kc)</div>
+                  <div id="spec-kc-desc">Current stage coefficient Kc = 0.80. Multiplies reference evapotranspiration to calculate exact crop water demand.</div>
+                </div>
+
+                <div class="reference-item">
+                  <div class="reference-title">Rainfall Postponement Rule</div>
+                  <div>If forecasted rainfall exceeds 12mm, irrigation is automatically halted to prevent water runoff and root suffocation.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             MODULE 3: AI IRRIGATION ADVISOR
+             ========================================================================== -->
+        <section id="view-advisor" class="view-section">
+          <div class="section-header">
+            <div class="section-heading-group">
+              <h3>AI Irrigation Advisor Engine</h3>
+              <p>Dynamic decisioning based on crop coefficient (Kc), soil deficit, and climate evapotranspiration (ETc)</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btn-recalc-advisor" type="button">Recalculate Now</button>
+          </div>
+
+          <!-- Hero Verdict Card -->
+          <div class="advisor-hero-card needs-water" id="advisor-hero-card">
+            <div class="hero-verdict-row">
+              <div class="verdict-left">
+                <div class="verdict-icon yes" id="advisor-verdict-icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="12" y1="8" x2="12" y2="12"></line>
+                    <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                  </svg>
+                </div>
+                <div class="verdict-text">
+                  <h3 id="advisor-verdict-title">IRRIGATION REQUIRED: YES</h3>
+                  <p id="advisor-verdict-subtitle">Soil moisture deficit detected for active crop profile</p>
+                </div>
+              </div>
+
+              <div class="verdict-action">
+                <button class="btn btn-accent" id="btn-advisor-activate-pump" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                  <span>Configure Simulated Pump</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 4-Box Advisor Recommendations -->
+            <div class="advisor-metrics-grid">
+              <div class="recommendation-box">
+                <div class="rec-label">Recommended Duration</div>
+                <div class="rec-value tabular-nums" id="advisor-duration">82 mins</div>
+                <div class="rec-sub">Based on 300 L/min pump rate</div>
+              </div>
+
+              <div class="recommendation-box">
+                <div class="rec-label">Water Required</div>
+                <div class="rec-value tabular-nums" id="advisor-litres">24,500 L</div>
+                <div class="rec-sub" id="advisor-litres-sub">5,444 L per acre</div>
+              </div>
+
+              <div class="recommendation-box">
+                <div class="rec-label">Suggested Timing</div>
+                <div class="rec-value" id="advisor-timing" style="font-size: 1.05rem;">05:30 - 07:30 AM</div>
+                <div class="rec-sub">Early morning (low wind & sun)</div>
+              </div>
+
+              <div class="recommendation-box">
+                <div class="rec-label">Potential Water Saved</div>
+                <div class="rec-value tabular-nums" id="advisor-saved" style="color: var(--accent-green);">16,200 L</div>
+                <div class="rec-sub">vs conventional flood watering</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Rationale & Conservation Advice Cards -->
+          <div class="advisor-deep-analysis">
+            <div class="rationale-card">
+              <div class="card-title-bar">
+                <h4>Agronomic Decision Rationale</h4>
+                <span class="form-label-hint">Crop Water Equation</span>
+              </div>
+              <div class="rationale-text" id="advisor-full-rationale">
+                Current soil moisture (38%) is 7% below the critical agronomic threshold (45%) for Wheat in its Vegetative stage. Given the current temperature (29.5°C) and low humidity (46%), the crop evapotranspiration ETc is estimated at 4.67 mm/day. Immediate irrigation of 24,500 Litres will restore root zone moisture to optimal field capacity (55%) without surface runoff.
+              </div>
+
+              <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; font-size: 0.82rem;">
+                <div style="background: var(--mint-subtle); padding: 10px; border-radius: var(--radius-md);">
+                  <strong style="color: var(--primary);">Root Zone Replenishment:</strong>
+                  <div id="advisor-replenish-depth">Depth required: ~6.05 mm equivalent</div>
+                </div>
+                <div style="background: var(--mint-subtle); padding: 10px; border-radius: var(--radius-md);">
+                  <strong style="color: var(--primary);">Crop Evapotranspiration:</strong>
+                  <div id="advisor-etc-val">ETc: 4.67 mm/day</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tips-card">
+              <div class="card-title-bar">
+                <h4>Water Conservation Advice</h4>
+                <span class="form-label-hint">Efficiency Practices</span>
+              </div>
+
+              <ul class="tips-list" id="advisor-tips-list">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>Apply organic mulching along crop furrows to reduce soil evaporation by up to 30%.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>Water in early dawn (before 07:30 AM) to eliminate thermal wind evaporation losses.</span>
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>Drip borewell system delivers 90% water directly to root hairs without weed watering.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             MODULE 4: IRRIGATION CONTROL (SIMULATOR)
+             ========================================================================== -->
+        <section id="view-pump" class="view-section">
+          <div class="section-header">
+            <div class="section-heading-group">
+              <h3>Interactive Irrigation Pump Simulator</h3>
+              <p>Simulate field motor activation, real-time water pumping, and volume tracking</p>
+            </div>
+          </div>
+
+          <!-- Disclaimer Banner -->
+          <div class="simulator-disclaimer-banner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path>
+              <line x1="12" y1="9" x2="12" y2="13"></line>
+              <line x1="12" y1="17" x2="12.01" y2="17"></line>
+            </svg>
+            <div>
+              <strong>Software Simulation Notice:</strong> This interactive control simulates farm pump operations and water flow telemetry. No physical high-voltage pump or field valve is connected.
+            </div>
+          </div>
+
+          <div class="pump-panel-layout">
+            <!-- Simulated Hardware Console -->
+            <div class="pump-console-card">
+              <div>
+                <div class="console-header">
+                  <div class="console-title">
+                    <h4>Pump Station #1</h4>
+                    <span>Submersible Drip Motor (5 HP)</span>
+                  </div>
+                  <div class="pump-indicator-badge" id="pump-status-badge">
+                    <div class="pulse-dot"></div>
+                    <span id="pump-badge-text">MOTOR OFF</span>
+                  </div>
+                </div>
+
+                <!-- Water flow tube graphic -->
+                <div class="flow-tube-container">
+                  <div class="flow-label-row">
+                    <span>Main Distribution Line</span>
+                    <span id="pump-flow-telemetry" class="tabular-nums">0.0 L/min</span>
+                  </div>
+                  <div class="pipe-graphic">
+                    <div class="pipe-water" id="pipe-water-fill"></div>
+                  </div>
+                </div>
+
+                <!-- Big Power Button & Readouts -->
+                <div class="pump-controls-area">
+                  <button class="big-power-button" id="btn-toggle-pump" type="button" aria-label="Toggle Pump Power">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                      <path d="M18.36 6.64a9 9 0 1 1-12.73 0"></path>
+                      <line x1="12" y1="2" x2="12" y2="12"></line>
+                    </svg>
+                    <span id="power-button-text">START</span>
+                  </button>
+
+                  <div class="console-readouts">
+                    <div class="readout-item">
+                      <span>Delivered Water:</span>
+                      <strong class="tabular-nums" id="sim-water-pumped">0 L</strong>
+                    </div>
+                    <div class="readout-item">
+                      <span>Session Timer:</span>
+                      <strong class="tabular-nums" id="sim-time-elapsed">00:00</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <!-- Duration Selector -->
+                <label class="form-label" style="color: #cbd5e1; margin-bottom: 6px;">
+                  <span>Set Session Duration</span>
+                  <span class="form-label-hint" style="color: #86efac;" id="selected-duration-label">Custom: 82 mins (AI Rec)</span>
+                </label>
+                <div class="duration-selector-row">
+                  <button class="duration-chip" data-mins="15" type="button">15 min</button>
+                  <button class="duration-chip" data-mins="30" type="button">30 min</button>
+                  <button class="duration-chip" data-mins="45" type="button">45 min</button>
+                  <button class="duration-chip" data-mins="60" type="button">60 min</button>
+                  <button class="duration-chip selected" data-mins="recommended" id="chip-recommended" type="button">AI Target</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pump Telemetry Card -->
+            <div class="pump-stats-card">
+              <div class="card-title-bar">
+                <h4>Simulated Pump Telemetry</h4>
+                <span class="form-label-hint">Live Readings</span>
+              </div>
+
+              <div class="telemetry-row">
+                <span class="telemetry-label">Motor Voltage / Current</span>
+                <span class="telemetry-val" id="telem-voltage">415 V / 0.0 A</span>
+              </div>
+
+              <div class="telemetry-row">
+                <span class="telemetry-label">Simulated Flow Rate</span>
+                <span class="telemetry-val" id="telem-flow">0 L/min</span>
+              </div>
+
+              <div class="telemetry-row">
+                <span class="telemetry-label">Session Target Volume</span>
+                <span class="telemetry-val tabular-nums" id="telem-target-vol">24,500 L</span>
+              </div>
+
+              <div class="telemetry-row">
+                <span class="telemetry-label">Simulated Energy Consumed</span>
+                <span class="telemetry-val tabular-nums" id="telem-energy">0.00 kWh</span>
+              </div>
+
+              <div class="telemetry-row">
+                <span class="telemetry-label">Estimated Water Cost Saved</span>
+                <span class="telemetry-val tabular-nums" id="telem-cost-saved" style="color: var(--accent-green);">₹ 486</span>
+              </div>
+
+              <div style="margin-top: 10px;">
+                <button class="btn btn-secondary btn-sm" style="width: 100%;" id="btn-emergency-stop" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <rect x="9" y="9" width="6" height="6"></rect>
+                  </svg>
+                  <span>Immediate Emergency Motor Stop</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             MODULE 5: WEATHER INTELLIGENCE
+             ========================================================================== -->
+        <section id="view-weather" class="view-section">
+          <div class="section-header">
+            <div class="section-heading-group">
+              <h3>Weather Intelligence & Climate Telemetry</h3>
+              <p>Manual weather parameter adjustments and scenario testing for hyper-local microclimates</p>
+            </div>
+          </div>
+
+          <div class="weather-layout-grid">
+            <!-- Weather Forecast Card -->
+            <div class="weather-forecast-card">
+              <div>
+                <div style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: #bae6fd; margin-bottom: 4px;">
+                  Farm Station Telemetry
+                </div>
+                <div class="weather-hero-row">
+                  <div>
+                    <div class="weather-main-temp tabular-nums" id="weather-display-temp">29.5°C</div>
+                    <div class="weather-condition-text" id="weather-display-cond">Partly Sunny · Dry Soil Winds</div>
+                  </div>
+                  <div style="width: 64px; height: 64px; background: rgba(255,255,255,0.15); border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="5"></circle>
+                      <line x1="12" y1="1" x2="12" y2="3"></line>
+                      <line x1="12" y1="21" x2="12" y2="23"></line>
+                      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                      <line x1="1" y1="12" x2="3" y2="12"></line>
+                      <line x1="21" y1="12" x2="23" y2="12"></line>
+                      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="weather-stats-strip">
+                <div class="w-stat-col">
+                  <span>Humidity</span>
+                  <strong class="tabular-nums" id="weather-display-hum">46%</strong>
+                </div>
+                <div class="w-stat-col">
+                  <span>24h Rain</span>
+                  <strong class="tabular-nums" id="weather-display-rain">0.0 mm</strong>
+                </div>
+                <div class="w-stat-col">
+                  <span>Evap. Rate</span>
+                  <strong class="tabular-nums" id="weather-display-et">4.67 mm</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Manual Weather Adjuster & Quick Scenarios -->
+            <div class="card">
+              <div class="card-title-bar">
+                <h4>Manual Microclimate Settings</h4>
+                <span class="form-label-hint">Test custom conditions</span>
+              </div>
+
+              <form id="weather-manual-form" style="display: flex; flex-direction: column; gap: 14px;">
+                <div>
+                  <label class="form-label" for="manual-weather-temp">
+                    <span>Field Temperature (°C)</span>
+                    <span class="form-label-hint" id="lbl-manual-temp">29.5°C</span>
+                  </label>
+                  <input type="range" id="manual-weather-temp" min="10" max="50" step="0.5" value="29.5" style="width: 100%; accent-color: var(--primary);">
+                </div>
+
+                <div>
+                  <label class="form-label" for="manual-weather-hum">
+                    <span>Air Relative Humidity (%)</span>
+                    <span class="form-label-hint" id="lbl-manual-hum">46%</span>
+                  </label>
+                  <input type="range" id="manual-weather-hum" min="10" max="95" value="46" style="width: 100%; accent-color: var(--primary);">
+                </div>
+
+                <div>
+                  <label class="form-label" for="manual-weather-rain">
+                    <span>Forecasted Rainfall in 24h (mm)</span>
+                  </label>
+                  <input type="number" id="manual-weather-rain" class="form-control" min="0" max="200" value="0">
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-sm" style="align-self: flex-start;">Apply Weather Conditions</button>
+              </form>
+
+              <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-subtle);">
+                <div style="font-size: 0.78rem; font-weight: 600; color: var(--text-muted); margin-bottom: 8px;">Quick Weather Scenarios:</div>
+                <div class="weather-presets-strip">
+                  <button class="weather-preset-btn" data-preset="hot-dry" type="button">🔥 Heatwave (38°C, 25% Hum)</button>
+                  <button class="weather-preset-btn" data-preset="monsoon" type="button">🌧️ Heavy Rain (26°C, 35mm Rain)</button>
+                  <button class="weather-preset-btn" data-preset="mild" type="button">🌤️ Mild Spring (24°C, 55% Hum)</button>
+                  <button class="weather-preset-btn" data-preset="normal" type="button">🌾 Optimal Day (28°C, 48% Hum)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             MODULE 6: WATER MANAGEMENT
+             ========================================================================== -->
+        <section id="view-water" class="view-section">
+          <div class="section-header">
+            <div class="section-heading-group">
+              <h3>Water Management & Conservation Accounting</h3>
+              <p>Volumetric water budgeting, irrigation method efficiency, and cumulative savings</p>
+            </div>
+          </div>
+
+          <div class="water-balance-grid">
+            <div class="water-balance-card">
+              <div class="card-title-bar">
+                <h4>Daily Water Demand</h4>
+                <span class="form-label-hint">Crop Requirement</span>
+              </div>
+              <div style="font-size: 2rem; font-weight: 800; color: var(--water-blue);" class="tabular-nums" id="wb-demand">24,500 L</div>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 6px;">
+                Net water required to restore root zone moisture across <strong id="wb-area-text">4.5 acres</strong>.
+              </p>
+            </div>
+
+            <div class="water-balance-card">
+              <div class="card-title-bar">
+                <h4>Estimated Water Saved</h4>
+                <span class="form-label-hint">Precision Advantage</span>
+              </div>
+              <div style="font-size: 2rem; font-weight: 800; color: var(--accent-green);" class="tabular-nums" id="wb-saved">16,200 L</div>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 6px;">
+                Saved compared to conventional uncalibrated flood irrigation (45% efficiency).
+              </p>
+            </div>
+
+            <div class="water-balance-card">
+              <div class="card-title-bar">
+                <h4>Irrigation Efficiency</h4>
+                <span class="form-label-hint">Active System</span>
+              </div>
+              <div style="font-size: 2rem; font-weight: 800; color: var(--primary);" class="tabular-nums" id="wb-efficiency">90%</div>
+              <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 6px;">
+                Drip Borewell system delivers water straight to plant root zones with minimal evaporative loss.
+              </p>
+            </div>
+          </div>
+
+          <!-- Irrigation Method Comparative Efficiency Matrix -->
+          <div class="water-efficiency-matrix">
+            <div class="card-title-bar">
+              <h4>Irrigation Methods Comparative Analysis</h4>
+              <span class="form-label-hint">ICAR & FAO Standards</span>
+            </div>
+
+            <table class="efficiency-table">
+              <thead>
+                <tr>
+                  <th>Method</th>
+                  <th>Delivery Efficiency</th>
+                  <th>Water Needed for This Field</th>
+                  <th>Water Lost / Runoff</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="active-method" id="row-method-drip">
+                  <td><strong>Precision Drip Irrigation</strong></td>
+                  <td>90%</td>
+                  <td class="tabular-nums" id="eff-drip-need">24,500 L</td>
+                  <td class="tabular-nums" id="eff-drip-loss">2,722 L</td>
+                  <td><span class="badge-tag badge-completed">Active Farm Method</span></td>
+                </tr>
+                <tr id="row-method-sprinkler">
+                  <td>Micro-Sprinkler System</td>
+                  <td>75%</td>
+                  <td class="tabular-nums" id="eff-sprinkler-need">29,400 L</td>
+                  <td class="tabular-nums" id="eff-sprinkler-loss">7,350 L</td>
+                  <td><span class="badge-tag">Alternative</span></td>
+                </tr>
+                <tr id="row-method-furrow">
+                  <td>Furrow / Bed Irrigation</td>
+                  <td>55%</td>
+                  <td class="tabular-nums" id="eff-furrow-need">40,090 L</td>
+                  <td class="tabular-nums" id="eff-furrow-loss">18,040 L</td>
+                  <td><span class="badge-tag">Alternative</span></td>
+                </tr>
+                <tr id="row-method-flood">
+                  <td>Traditional Flood Irrigation</td>
+                  <td>45%</td>
+                  <td class="tabular-nums" id="eff-flood-need">49,000 L</td>
+                  <td class="tabular-nums" id="eff-flood-loss">26,950 L</td>
+                  <td><span class="badge-tag badge-stopped">High Waste</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             MODULE 7: ANALYTICS & NATIVE CHARTS
+             ========================================================================== -->
+        <section id="view-analytics" class="view-section">
+          <div class="section-header">
+            <div class="section-heading-group">
+              <h3>Analytics & Trend Visualization</h3>
+              <p>Native SVG-rendered performance graphs for soil moisture and water conservation</p>
+            </div>
+          </div>
+
+          <div class="analytics-grid">
+            <!-- Soil Moisture Trend Chart -->
+            <div class="chart-card">
+              <div class="card-title-bar">
+                <h4>7-Day Soil Moisture Trend (%)</h4>
+                <span class="form-label-hint">Optimal band: 45 - 65%</span>
+              </div>
+              <div class="chart-canvas-wrap" id="moisture-chart-container">
+                <!-- Native SVG Line Chart injected by script.js -->
+                <svg id="svg-moisture-chart" class="chart-svg" viewBox="0 0 500 240"></svg>
+                <div class="chart-tooltip" id="moisture-tooltip"></div>
+              </div>
+            </div>
+
+            <!-- Water Consumption vs Water Saved Chart -->
+            <div class="chart-card">
+              <div class="card-title-bar">
+                <h4>Daily Water Usage vs Water Saved (L)</h4>
+                <span class="form-label-hint">Blue: Consumed · Green: Saved</span>
+              </div>
+              <div class="chart-canvas-wrap" id="water-chart-container">
+                <!-- Native SVG Bar Chart injected by script.js -->
+                <svg id="svg-water-chart" class="chart-svg" viewBox="0 0 500 240"></svg>
+                <div class="chart-tooltip" id="water-tooltip"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             MODULE 8: ALERTS CENTER
+             ========================================================================== -->
+        <section id="view-alerts" class="view-section">
+          <div class="section-header">
+            <div class="section-heading-group">
+              <h3>Intelligent Field Alerts</h3>
+              <p>Real-time agronomic threshold notifications, heat risks, and rainfall advisories</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="btn-refresh-alerts" type="button">Refresh Checks</button>
+          </div>
+
+          <div class="alerts-list-container" id="alerts-list">
+            <!-- Dynamically populated by script.js -->
+          </div>
+        </section>
+
+        <!-- ==========================================================================
+             MODULE 9: IRRIGATION HISTORY & DOWNLOADABLE CSV REPORT
+             ========================================================================== -->
+        <section id="view-history" class="view-section">
+          <div class="section-header">
+            <div class="section-heading-group">
+              <h3>Irrigation Log & Data Export</h3>
+              <p>Audit trail of all simulated irrigation sessions and downloadable CSV reports</p>
+            </div>
+            <div style="display: flex; gap: 8px;">
+              <button class="btn btn-secondary btn-sm" id="btn-add-dummy-log" type="button">Add Test Entry</button>
+              <button class="btn btn-primary btn-sm" id="btn-download-csv" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download CSV Report</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Session ID</th>
+                  <th>Date & Time</th>
+                  <th>Crop & Stage</th>
+                  <th>Duration (Mins)</th>
+                  <th>Water Pumped (L)</th>
+                  <th>Water Saved (L)</th>
+                  <th>Source Method</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body">
+                <!-- Dynamically populated from localStorage / default logs by script.js -->
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Pump Activation Confirmation Modal -->
+  <div class="modal-backdrop" id="modal-pump-confirm">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-icon-warn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <h4>Confirm Pump Activation</h4>
+      </div>
+      <div class="modal-body">
+        <p>You are about to initiate the simulated irrigation pump session:</p>
+        <ul style="margin: 12px 0 12px 20px; line-height: 1.6;">
+          <li>Target Duration: <strong id="modal-pump-duration">82 mins</strong></li>
+          <li>Estimated Water Usage: <strong id="modal-pump-litres">24,500 Litres</strong></li>
+          <li>Crop Target: <strong id="modal-pump-crop">Wheat (Vegetative)</strong></li>
+        </ul>
+        <p style="font-size: 0.8rem; color: var(--text-subtle);">
+          Note: This is an interactive software simulation for agricultural telemetry demonstration.
+        </p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="btn-cancel-pump-modal" type="button">Cancel</button>
+        <button class="btn btn-primary" id="btn-confirm-start-pump" type="button">Start Simulation</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div class="modal-backdrop" id="modal-reset-confirm">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div class="modal-icon-warn">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+          </svg>
+        </div>
+        <h4>Reset to Default Demo State</h4>
+      </div>
+      <div class="modal-body">
+        <p>This will restore all farm profile data, weather parameters, and historical logs to initial baseline demo values.</p>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="btn-cancel-reset-modal" type="button">Cancel</button>
+        <button class="btn btn-danger" id="btn-confirm-reset" type="button">Reset All Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Application Script -->
+  <script src="script.js" defer></script>
+</body>
+</html>

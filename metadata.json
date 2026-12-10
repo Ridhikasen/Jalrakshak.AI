@@ -1,0 +1,6 @@
+{
+  "name": "JalRakshak AI - Smart Irrigation Management System",
+  "description": "Intelligent agricultural irrigation management system empowering farmers with AI-driven watering schedules, soil climate telemetry, and water conservation analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
